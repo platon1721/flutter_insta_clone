@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "631726454052",
+    "project_id": "instagram-clone-47356",
+    "storage_bucket": "instagram-clone-47356.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:631726454052:android:7febdd28fdecd866acefb1",
+        "android_client_info": {
+          "package_name": "ee.taltech.plamat.instagram_clone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnqXBuQC1qOSfhSLHdVptX1-r0Zszm0I8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:631726454052:android:53b5ccff4391a5f6acefb1",
+        "android_client_info": {
+          "package_name": "ee.taltech.plamat.instagram_clone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnqXBuQC1qOSfhSLHdVptX1-r0Zszm0I8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
