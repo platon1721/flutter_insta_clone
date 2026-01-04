@@ -25,7 +25,7 @@ class Strings {
   // Login and account-related messages
   static const logIntoYourAccount = 'Log into your account.';
   static const dontHaveAnAccount = "Don't have an account?\n";
-  static const signUpOn = 'Sign up on ';
+  static const signUp = 'Sign up';
   static const orCreateAnAccountOn = ' or create an account on ';
 
   // Post interaction strings

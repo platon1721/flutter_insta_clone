@@ -35,4 +35,27 @@ class Authenticator {
       return AuthResult.failure;
     }
   }
+
+  Future<AuthResult> registerWithEmailAndPassword(String email, String password) async  {
+    print ('Register in with email and password');
+
+    try {
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: email, password: password);
+      return AuthResult.success;
+    } on FirebaseAuthException catch (e) {
+      switch (e.code) {
+        case 'email-already-in-use':
+          return AuthResult.userAlreadyExists;
+        case 'too-many-requests':
+          return AuthResult.tooManyRequests;
+        default:
+          return AuthResult.failure;
+      }
+    }
+    catch (e){
+      print("Error register with email and password! $e");
+      return AuthResult.failure;
+    }
+  }
 }

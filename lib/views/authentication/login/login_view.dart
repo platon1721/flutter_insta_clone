@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:instagram_clone/state/auth/models/auth_result.dart';
 import 'package:instagram_clone/state/auth/providers/authentication_provider.dart';
-import 'package:instagram_clone/views/login/widgets/divider_with_margins.dart';
+import 'package:instagram_clone/views/authentication/validators/validators.dart';
+import 'package:instagram_clone/views/authentication/widgets/divider_with_margins.dart';
 
-import '../constants/app_colors.dart';
-import '../constants/strings.dart';
+import '../../constants/app_colors.dart';
+import '../../constants/strings.dart';
 
 
 class LoginView extends ConsumerStatefulWidget {
@@ -20,31 +22,6 @@ class _LoginViewState extends ConsumerState<LoginView> {
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-
-  String? _validateEmail(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Please enter your email';
-    }
-    // Simple email regex
-    final emailRegex = RegExp(r'^[a-zA-Z0-9._]+@[a-zA-Z0-9]+\.[a-zA-Z]+');
-    if (!emailRegex.hasMatch(value)) {
-      return 'Please enter a valid email address';
-    }
-    return null;
-  }
-
-  String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Please enter your password';
-    }
-    if (value.length < 5) {
-      return 'Password must be at least 5 characters';
-    }
-    if (RegExp(r'[A-Z]').hasMatch(value) == false) {
-      return 'Password must contain at least one uppercase letter';
-    }
-    return null;
-  }
 
   @override
   void dispose() {
@@ -128,7 +105,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                       ),
                     ),
                     keyboardType: TextInputType.emailAddress,
-                    validator: _validateEmail,
+                    validator: validateEmail,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -140,16 +117,27 @@ class _LoginViewState extends ConsumerState<LoginView> {
                       ),
                     ),
                     obscureText: true,
-                    validator: _validatePassword,
+                    validator: validatePassword,
                   ),
                   const SizedBox(height: 16),
                   TextButton(
                     style: TextButton.styleFrom(
-                      backgroundColor: AppColors.loginButtonColor,
+                      backgroundColor: AppColors.primaryColor,
                       foregroundColor: AppColors.loginButtonTextColor,
                     ),
                   onPressed: authProvider.isLoading ? null : _attemptLogin,
                   child: authProvider.isLoading ? CircularProgressIndicator() : const Text("Login"),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(
+                      backgroundColor: AppColors.secondaryColor,
+                      foregroundColor: AppColors.loginButtonTextColor,
+                    ),
+                    onPressed: () {
+                      print("Register");
+                      context.push('/register');
+                    },
+                    child: const Text("Register", style: TextStyle(color: Colors.white),),
                   ),
                   const DividerWithMargins(20),
                 ]

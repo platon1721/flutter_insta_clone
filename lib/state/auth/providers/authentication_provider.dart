@@ -37,4 +37,18 @@ class Authentication extends _$Authentication {
     await _authenticator.logOut();
     state = AuthState.unknown();
   }
+
+  Future<void> registerWithEmailAndPassword(
+      {required String email, required String password, required String name}) async {
+    state = state.copyWith(isLoading: true);
+
+    final result = await _authenticator.registerWithEmailAndPassword(
+        email, password);
+
+    state = AuthState(
+      isLoading: false,
+      result: result,
+      userId: _authenticator.userId,
+    );
+  }
 }
