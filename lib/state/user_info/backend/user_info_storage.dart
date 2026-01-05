@@ -19,7 +19,6 @@ class UserInfoStorage {
 
 
     try {
-      print('i am in try block');
       var userInfo = await FirebaseFirestore.instance.collection(
           FirebaseCollectionName.users)
           .where(FirebaseFieldName.userId, isEqualTo: userId).limit(1).get();

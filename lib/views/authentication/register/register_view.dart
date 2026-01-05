@@ -73,6 +73,14 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
           ),
         );
       }
+      if (next.result == AuthResult.tooManyRequests && !next.isLoading) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Too many requests, try again later'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
     });
 
 
@@ -145,14 +153,6 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
                       },
                       child: const Text("Register", style: TextStyle(color: Colors.white)),
                     ),
-                    // TextButton(
-                    //   style: TextButton.styleFrom(
-                    //     backgroundColor: AppColors.cancelButtonColor,
-                    //     foregroundColor: AppColors.loginButtonTextColor,
-                    //   ),
-                    //   onPressed: () => context.go('/'),
-                    //   child: const Text("Cancel"),
-                    // ),
                     const DividerWithMargins(20),
                   ]
               ),
