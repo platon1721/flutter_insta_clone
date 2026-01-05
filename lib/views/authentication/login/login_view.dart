@@ -5,6 +5,7 @@ import 'package:instagram_clone/state/auth/models/auth_result.dart';
 import 'package:instagram_clone/state/auth/providers/authentication_provider.dart';
 import 'package:instagram_clone/views/authentication/validators/validators.dart';
 import 'package:instagram_clone/views/authentication/widgets/divider_with_margins.dart';
+import 'package:instagram_clone/views/components/loading/loading_screen.dart';
 
 import '../../constants/app_colors.dart';
 import '../../constants/strings.dart';
@@ -125,7 +126,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
                       backgroundColor: AppColors.primaryColor,
                       foregroundColor: AppColors.loginButtonTextColor,
                     ),
-                  onPressed: authProvider.isLoading ? null : _attemptLogin,
+                  onPressed: () => authProvider.isLoading ? null : _attemptLogin,
                   child: authProvider.isLoading ? CircularProgressIndicator() : const Text("Login"),
                   ),
                   TextButton(

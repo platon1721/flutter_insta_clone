@@ -8,6 +8,8 @@ class Strings {
   static const appName = 'Instagram';
   static const welcomeToAppName = 'Welcome to ${Strings.appName}';
 
+  static const loading = "Loading...";
+
   // Messages related to posts
   static const youHaveNoPosts =
       'You have not made a post yet. Press either the video-upload or the photo-upload buttons at the top of the screen to upload your first post!';
