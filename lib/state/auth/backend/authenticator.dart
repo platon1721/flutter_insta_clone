@@ -44,17 +44,11 @@ class Authenticator {
           email: email, password: password);
       return AuthResult.success;
     } on FirebaseAuthException catch (e) {
-      switch (e.code) {
-        case 'email-already-in-use':
-          return AuthResult.userAlreadyExists;
-        case 'too-many-requests':
-          return AuthResult.tooManyRequests;
-        default:
-          return AuthResult.failure;
+      if (e.code == 'email-already-in-use') {
+        return AuthResult.userAlreadyExists;
       }
-    }
-    catch (e){
-      print("Error register with email and password! $e");
+      return AuthResult.failure;
+    } catch (e) {
       return AuthResult.failure;
     }
   }

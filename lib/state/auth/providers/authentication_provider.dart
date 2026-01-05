@@ -1,5 +1,6 @@
 import 'package:instagram_clone/state/auth/models/auth_result.dart';
 import 'package:instagram_clone/state/auth/models/auth_state.dart';
+import 'package:instagram_clone/state/user_info/backend/user_info_storage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:instagram_clone/state/auth/backend/authenticator.dart';
 
@@ -8,6 +9,7 @@ part 'authentication_provider.g.dart';
 @riverpod
 class Authentication extends _$Authentication {
   final _authenticator = const Authenticator();
+  final _userInfoStorage = const UserInfoStorage();
 
   @override
   AuthState build() {
@@ -45,10 +47,25 @@ class Authentication extends _$Authentication {
     final result = await _authenticator.registerWithEmailAndPassword(
         email, password);
 
+    final userId = _authenticator.userId;
+
+    if (result == AuthResult.success && userId != null) {
+      print('Saving user info');
+      saveUserInfo(userId, email, name);
+    }
+
     state = AuthState(
       isLoading: false,
       result: result,
       userId: _authenticator.userId,
+    );
+  }
+
+  Future<void> saveUserInfo(String userId, String email, String name) {
+    return _userInfoStorage.saveUserInfo(
+        userId: userId,
+        displayName: name,
+        email: email,
     );
   }
 }

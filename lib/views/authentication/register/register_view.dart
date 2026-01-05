@@ -73,14 +73,6 @@ class _RegisterViewState extends ConsumerState<RegisterView> {
           ),
         );
       }
-      if (next.result == AuthResult.tooManyRequests && !next.isLoading) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Too many requests, try again later'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
     });
 
 
